@@ -1,13 +1,13 @@
 :root {
   --bg-a: #f8f2e7;
   --bg-b: #d8ece5;
-  --bg-c: #ffd8bc;
+  --bg-c: #355c7c;
   --surface: rgba(255, 255, 255, 0.72);
   --surface-border: rgba(31, 42, 45, 0.12);
   --text: #1f2a2d;
   --muted: #46585c;
-  --accent: #ef6a4b;
-  --accent-dark: #cb5035;
+  --accent: #0e4470;
+  --accent-dark: #0e4470;
 }
 
 *,
@@ -38,22 +38,7 @@ body::after {
   animation: drift 10s ease-in-out infinite alternate;
 }
 
-body::before {
-  width: 240px;
-  height: 240px;
-  background: rgba(244, 101, 71, 0.22);
-  top: -70px;
-  left: -50px;
-}
 
-body::after {
-  width: 360px;
-  height: 360px;
-  background: rgba(99, 151, 129, 0.2);
-  bottom: -120px;
-  right: -70px;
-  animation-delay: 0.4s;
-}
 
 .layout {
   min-height: 100dvh;
@@ -63,15 +48,13 @@ body::after {
 }
 
 .bio-card {
-  width: min(760px, 100%);
-  background: var(--surface);
+  width: min(450px, 100%);
+  background: #00000041;
   border: 1px solid var(--surface-border);
   backdrop-filter: blur(12px);
   border-radius: 28px;
   padding: clamp(22px, 3.4vw, 34px);
-  box-shadow:
-    0 28px 48px -28px rgba(20, 34, 38, 0.45),
-    0 1px 0 rgba(255, 255, 255, 0.7) inset;
+
   animation: rise 0.6s ease-out both;
 }
 
@@ -87,7 +70,7 @@ body::after {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 22px;
-  border: 2px solid rgba(255, 255, 255, 0.85);
+  
   box-shadow: 0 14px 30px -22px rgba(14, 21, 23, 0.62);
 }
 
@@ -106,12 +89,14 @@ h1 {
 }
 
 .role {
+  color: #fff;
   margin: 0;
   font-size: 1rem;
   color: var(--muted);
 }
 
 .bio-card__text {
+  color: #fff;
   margin: 20px 0 0;
   line-height: 1.6;
   max-width: 65ch;
@@ -157,7 +142,7 @@ h1 {
 .button--primary {
   background: var(--accent);
   color: #fff;
-  box-shadow: 0 14px 24px -14px rgba(230, 83, 50, 0.9);
+  box-shadow: 0 14px 24px -14px rgb(0, 83, 161);
 }
 
 .button--primary:hover {
@@ -188,6 +173,67 @@ h1 {
 
 .socials a:hover {
   background: rgba(255, 255, 255, 0.68);
+}
+.body.started .info-card {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+#splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--bg-a), var(--bg-b));
+  display: grid;
+  place-items: center;
+  z-index: 9999;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Скрываем основной контент до старта */
+body:not(.started) .layout {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+body.started .layout {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Плавное исчезновение сплэша */
+.splash-hidden {
+  opacity: 0;
+  transform: scale(1.1);
+  pointer-events: none;
+}
+
+/* Убедимся, что кнопка видна на фоне */
+.splash-button {
+  font-family: "Space Grotesk", sans-serif;
+  border: 2px solid var(--text);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 14px 32px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.splash-button:hover {
+  transform: translateY(-3px);
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
 }
 
 @keyframes rise {

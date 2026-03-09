@@ -18,7 +18,7 @@
       <header class="bio-card__header">
         <img class="bio-card__avatar" src="avatar.jpg" alt="Avatar">
         <div>
-          <h1>notwotwix</h1>
+          <h1 class="bio-card__text">notwotwix</h1>
           <p class="role">𝗺𝗮𝗹𝗼𝗶#𝘀𝟔𝘅</p>
         </div>
       </header>
@@ -27,11 +27,46 @@
         <a class="button button--primary" href="https://t.me/Waspola" target="_blank" rel="noreferrer">
           Telegram
         </a>
+        <a class="button button--primary" href="https://discord/users/waspola">
+          Discord
+        </a>
         <a class="button button--primary" href="https://youtube.com/@notwotwix">
           Youtube
         </a>
       </div>
     </section>
   </main>
+    <div id="splash-screen">
+        <button class="splash-button" id="start-button" type="button">CLICK!</button>
+    </div>
+
+    <audio id="background-audio" loop preload="auto">
+        <source src="sosl.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const splashScreen = document.getElementById('splash-screen');
+        const startButton = document.getElementById('start-button');
+        const video = document.getElementById('background-video');
+        const audio = document.getElementById('background-audio');
+        let started = false;
+
+        function startExperience() {
+            if (started) return;
+            started = true;
+
+            document.body.classList.add('started');
+            splashScreen.classList.add('splash-hidden');
+            setTimeout(() => splashScreen.remove(), 620);
+
+            
+            audio.volume = 0.1;
+            audio.play().catch(() => {});
+        }
+
+        startButton.addEventListener('click', startExperience);
+        window.addEventListener('load', () => {
+        });
+    </script>
 </body>
 </html>
